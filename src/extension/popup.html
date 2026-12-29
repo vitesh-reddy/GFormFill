@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GForm Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>GForm Autofill</h1>
+      <span id="accountBadge" class="status">Checking tab…</span>
+    </header>
+
+    <div class="toggle-row">
+      <label class="toggle-label" for="autoFillToggle">Auto-fill empty fields on load</label>
+      <label class="switch">
+        <input id="autoFillToggle" type="checkbox" />
+        <span class="track" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <section class="summary" aria-label="Page summary">
+      <div class="cell"><strong id="countFilled" class="ok">—</strong><span>Filled</span></div>
+      <div class="cell"><strong id="countSuggest" class="warn">—</strong><span>Review</span></div>
+      <div class="cell"><strong id="countUploads">—</strong><span>Uploads</span></div>
+      <div class="cell"><strong id="countSkipped">—</strong><span>Skipped</span></div>
+    </section>
+
+    <div class="actions">
+      <button id="refillBtn" type="button" class="primary" disabled>Refill all fields</button>
+      <button id="resetPageBtn" type="button" class="reset-btn" disabled>Reset filled fields</button>
+      <p id="refillHint" class="hint">Refill replaces answers; Reset clears only fields filled by this extension on this page.</p>
+      <button id="optionsBtn" type="button" class="secondary">Profile and settings</button>
+    </div>
+
+    <p id="statusNote" class="note" aria-live="polite"></p>
+    <script src="popup.js"></script>
+  </body>
+</html>

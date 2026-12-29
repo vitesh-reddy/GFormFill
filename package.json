@@ -1,0 +1,20 @@
+{
+  "name": "gform-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight, zero-AI, local-first Google Forms autofill core and Zen Browser extension.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.config.mjs",
+    "test": "node esbuild.config.mjs --tests && node --test dist-test/matcher-and-fixtures.test.mjs",
+    "package": "node esbuild.config.mjs --zip"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,275 @@
+:root {
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1a1f24;
+  --muted: #525e69;
+  --rule: #d8d3c9;
+  --filled: #1b6b44;
+  --filled-hover: #155536;
+  --filled-tint: #eaf4ee;
+  --review: #9a5506;
+  --review-tint: #fdf5e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17181b;
+    --surface: #202226;
+    --ink: #eceae4;
+    --muted: #a6a9b0;
+    --rule: #34373d;
+    --filled: #4bb57f;
+    --filled-hover: #5cc48f;
+    --filled-tint: #182a21;
+    --review: #e8a64b;
+    --review-tint: #2c2215;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 16px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.status {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status.college {
+  background: var(--filled-tint);
+  color: var(--filled);
+}
+
+.status.personal {
+  background: var(--review-tint);
+  color: var(--review);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toggle-label {
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rule);
+  transition: background-color 160ms ease;
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 160ms ease;
+}
+
+.switch input:checked + .track {
+  background: var(--filled);
+}
+
+.switch input:checked + .track::after {
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--filled);
+  outline-offset: 2px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 4px;
+}
+
+.cell + .cell {
+  border-left: 1px solid var(--rule);
+}
+
+.cell strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell strong.ok {
+  color: var(--filled);
+}
+
+.cell strong.warn {
+  color: var(--review);
+}
+
+.cell span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+button {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--filled);
+  outline-offset: 2px;
+}
+
+button.primary {
+  border: 1px solid var(--filled);
+  background: var(--filled);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  button.primary {
+    color: #0e1712;
+  }
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--filled-hover);
+}
+
+button.secondary {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+button.secondary:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button.reset-btn {
+  border: 1px solid var(--review);
+  background: var(--review-tint);
+  color: var(--review);
+}
+
+button.reset-btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .track::after,
+  button {
+    transition: none;
+  }
+}

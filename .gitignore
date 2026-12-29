@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+assets/
+gform-autofill-backup*.json
+gform-autofill-chrome-bookmark*.html
+*.zip
+*.xpi
+.env*
+Thumbs.db
+.DS_Store

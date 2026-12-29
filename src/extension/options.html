@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GForm Autofill — Profile and settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <h1>GForm Autofill</h1>
+          <p>Stored only on this device. No AI, no accounts.</p>
+        </div>
+
+        <nav class="nav" role="tablist" aria-label="Settings sections">
+          <button type="button" class="nav-item active" data-tab="profile" role="tab" aria-selected="true">Profile</button>
+          <button type="button" class="nav-item" data-tab="rules" role="tab" aria-selected="false">Rules</button>
+          <button type="button" class="nav-item" data-tab="aliases" role="tab" aria-selected="false">Learned aliases</button>
+          <button type="button" class="nav-item" data-tab="backup" role="tab" aria-selected="false">Backup</button>
+        </nav>
+      </aside>
+
+      <main class="sheet">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section id="tab-profile" class="panel active" role="tabpanel">
+          <header class="panel-head">
+            <h2>Profile</h2>
+            <p>Leave any field blank if you do not want it filled automatically.</p>
+          </header>
+
+          <form id="profileForm">
+            <fieldset>
+              <legend>Identity</legend>
+              <p class="field-note">Fill Full Name or First, Middle and Last Name. The other fills in automatically.</p>
+              <div class="grid">
+                <label><span class="lbl">Full Name</span><input name="fullName" placeholder="First Middle Last" /></label>
+                <label><span class="lbl">Short Name <span class="opt">optional</span></span><input name="shortName" placeholder="Offered if you clear Full Name" /></label>
+                <label><span class="lbl">First Name <span class="opt">optional</span></span><input name="firstName" placeholder="Derived from Full Name if blank" /></label>
+                <label><span class="lbl">Middle Name <span class="opt">optional</span></span><input name="middleName" /></label>
+                <label><span class="lbl">Last Name or Surname <span class="opt">optional</span></span><input name="lastName" placeholder="Derived from Full Name if blank" /></label>
+                <label><span class="lbl">Roll Number</span><input name="rollNo" placeholder="College roll number" /></label>
+                <label><span class="lbl">Gender</span>
+                  <select name="gender">
+                    <option value="">Not set</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Contact</legend>
+              <div class="grid">
+                <label><span class="lbl">College Email</span><input type="email" name="collegeEmail" placeholder="name@iiits.in" /></label>
+                <label><span class="lbl">Personal Email</span><input type="email" name="personalEmail" placeholder="name@gmail.com" /></label>
+                <label><span class="lbl">Phone Number</span><input name="phone" placeholder="10-digit mobile number" /></label>
+                <label><span class="lbl">Alternate Phone <span class="opt">optional</span></span><input name="altPhone" placeholder="Blank skips alternate phone fields" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Academics and hostel</legend>
+              <div class="grid">
+                <label>Course or Degree <input name="course" placeholder="B.Tech" /></label>
+                <label>Branch, Discipline or Stream <input name="branch" placeholder="CSE, ECE, or AI&amp;DS" /></label>
+                <label>Year of Study
+                  <select name="yearOfStudy">
+                    <option value="">Not set</option>
+                    <option value="1">1st Year / UG1</option>
+                    <option value="2">2nd Year / UG2</option>
+                    <option value="3">3rd Year / UG3</option>
+                    <option value="4">4th Year / UG4</option>
+                  </select>
+                </label>
+                <label>Graduation / Passing Year <input name="graduationYear" placeholder="2027" /></label>
+                <label>College Name <input name="collegeName" placeholder="Official college name" /></label>
+                <label>Hostel <input name="hostel" placeholder="BH1" /></label>
+                <label>Room Number <input name="roomNo" /></label>
+              </div>
+            </fieldset>
+
+            <details class="extra">
+              <summary>Optional address, scores and internship fields</summary>
+              <div class="grid">
+                <label>Current Location <input name="currentLocation" placeholder="City" /></label>
+                <label class="full">Residential Address <textarea name="address" rows="2"></textarea></label>
+                <label>B.Tech CGPA <input name="btechCgpa" placeholder="Out of 10" /></label>
+                <label>12th CGPA <input name="twelfthCgpa" placeholder="Out of 10" /></label>
+                <label>12th Percentage <input name="twelfthPercent" placeholder="Number only, e.g. 95.4" /></label>
+                <label>10th CGPA <input name="tenthCgpa" placeholder="Out of 10" /></label>
+                <label>10th Percentage <input name="tenthPercent" placeholder="Number only, e.g. 96.0" /></label>
+                <label class="full">Certifications <textarea name="certifications" rows="2"></textarea></label>
+                <label class="full">Major Projects <textarea name="projects" rows="2"></textarea></label>
+                <label class="full">Areas of Interest <textarea name="interests" rows="2"></textarea></label>
+                <label class="full">Publications <textarea name="publications" rows="2"></textarea></label>
+              </div>
+            </details>
+
+            <div class="save-bar">
+              <span id="profileDirty" class="dirty" hidden>Unsaved changes</span>
+              <button type="submit" class="primary">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="tab-rules" class="panel" role="tabpanel">
+          <header class="panel-head">
+            <h2>Rules</h2>
+            <p>Control when and how answers are filled on Google Forms.</p>
+          </header>
+
+          <form id="rulesForm">
+            <fieldset>
+              <legend>Filling and email</legend>
+              <div class="toggle-item">
+                <div>
+                  <label for="ruleAutoFill" class="toggle-title">Auto-fill empty fields on load</label>
+                  <p class="field-note">Saved drafts and existing answers are never overwritten automatically.</p>
+                </div>
+                <label class="switch"><input id="ruleAutoFill" type="checkbox" name="autoFillEnabled" /><span class="track" aria-hidden="true"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <label for="ruleIiitsCb" class="toggle-title">Tick &ldquo;Record my email&rdquo; only on college forms</label>
+                  <p class="field-note">Skipped automatically when you open a form from a personal Gmail account.</p>
+                </div>
+                <label class="switch"><input id="ruleIiitsCb" type="checkbox" name="autoCheckIiitsEmailCheckbox" /><span class="track" aria-hidden="true"></span></label>
+              </div>
+
+              <div class="grid compact">
+                <label>College email domain <input name="collegeEmailDomain" placeholder="iiits.in" /></label>
+                <label>When a form asks only &ldquo;Email&rdquo;
+                  <select name="defaultEmailKey">
+                    <option value="collegeEmail">Use college email</option>
+                    <option value="personalEmail">Use personal email</option>
+                  </select>
+                </label>
+                <label>When a form accepts % or CGPA
+                  <select name="defaultScoreScale">
+                    <option value="cgpa">Prefer CGPA</option>
+                    <option value="percent">Prefer percentage</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Blank fields and suggestions</legend>
+              <div class="toggle-item">
+                <div>
+                  <label for="ruleNa" class="toggle-title">Write &ldquo;NA&rdquo; when asked and left blank</label>
+                  <p class="field-note">Applies only to optional fields whose instructions say &ldquo;Write NA if none&rdquo;.</p>
+                </div>
+                <label class="switch"><input id="ruleNa" type="checkbox" name="fillNaWhenAsked" /><span class="track" aria-hidden="true"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <label for="ruleClear" class="toggle-title">Show suggestions after I clear a filled field</label>
+                </div>
+                <label class="switch"><input id="ruleClear" type="checkbox" name="showSuggestionsOnClear" /><span class="track" aria-hidden="true"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <label for="ruleUncertain" class="toggle-title">Show suggestions when a question is uncertain</label>
+                </div>
+                <label class="switch"><input id="ruleUncertain" type="checkbox" name="showSuggestionsOnUncertain" /><span class="track" aria-hidden="true"></span></label>
+              </div>
+            </fieldset>
+
+            <div class="save-bar">
+              <span id="rulesDirty" class="dirty" hidden>Unsaved changes</span>
+              <button type="submit" class="primary">Save rules</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="tab-aliases" class="panel" role="tabpanel">
+          <header class="panel-head">
+            <h2>Learned aliases</h2>
+            <p>Map any unusual question title straight to a profile field so it fills automatically next time.</p>
+          </header>
+
+          <form id="addAliasForm" class="inline-form">
+            <label class="grow">Question title on the form
+              <input id="aliasTitleInput" placeholder="e.g. Candidate Mobile" required />
+            </label>
+            <label>Maps to
+              <select id="aliasFieldSelect" required></select>
+            </label>
+            <button type="submit" class="primary align-end">Add alias</button>
+          </form>
+
+          <div id="aliasEmpty" class="empty-state" hidden>
+            <strong>No custom aliases saved yet</strong>
+            <p>Add one above, or click <b>Always</b> next to a suggestion on any Google Form.</p>
+          </div>
+
+          <table id="aliasTable" class="table">
+            <thead>
+              <tr><th>Normalized title</th><th>Maps to</th><th class="col-action">Action</th></tr>
+            </thead>
+            <tbody id="aliasTableBody"></tbody>
+          </table>
+        </section>
+
+        <section id="tab-backup" class="panel" role="tabpanel">
+          <header class="panel-head">
+            <h2>Backup</h2>
+            <p>Export your profile, rules and learned aliases as a JSON file to keep a copy or move to another browser.</p>
+          </header>
+
+          <div class="backup-row">
+            <button type="button" id="exportBtn" class="primary">Export backup</button>
+            <label class="file-btn">Import backup <input id="importInput" type="file" accept="application/json" hidden /></label>
+          </div>
+
+          <div class="mobile-section">
+            <h3>Chrome on Android</h3>
+            <p class="field-note">Generate a self-contained bookmarklet with your current profile, rules and learned aliases baked in. Runs offline right inside the form tab with no servers or re-typing.</p>
+            <div class="mobile-controls">
+              <label><span class="lbl">Bookmark name</span><input id="bookmarkNameInput" value="gf" placeholder="gf" maxlength="24" /></label>
+              <button type="button" id="copyBookmarkletBtn" class="primary">Copy bookmarklet</button>
+              <button type="button" id="downloadBookmarkBtn" class="secondary">Download bookmarks file</button>
+            </div>
+            <p id="bookmarkletMeta" class="field-note" aria-live="polite">Checking bookmarklet size…</p>
+            <ol class="mobile-steps">
+              <li>Import the downloaded HTML file in desktop Chrome (<code>chrome://bookmarks</code> → <b>⋮</b> → <b>Import bookmarks</b>). Chrome puts <b>gf</b> in <b>Bookmarks bar</b> — drag it into <b>Mobile bookmarks</b> so it syncs to your phone.</li>
+              <li>On any Google Form in Chrome Android, tap the <b>address bar</b> (not the Bookmarks menu), type <b>gf</b>, and tap the starred bookmark.</li>
+              <li>Compact mobile mode fills core college fields only (skips long optional essays/scores so it stays small enough for Chrome Sync) and never overrides drafts.</li>
+            </ol>
+          </div>
+
+          <div class="danger-zone">
+            <div>
+              <h3>Erase all saved data</h3>
+              <p>Removes your profile values, rules and custom aliases from this browser. Export a backup first if you want to keep them.</p>
+            </div>
+            <button type="button" id="resetBtn" class="danger">Erase all data</button>
+          </div>
+
+          <div id="resetConfirm" class="confirm-box" hidden>
+            <p><strong>Erase profile, rules and all learned aliases?</strong> This cannot be undone.</p>
+            <div class="confirm-actions">
+              <button type="button" id="cancelResetBtn" class="secondary">Cancel</button>
+              <button type="button" id="confirmResetBtn" class="danger-solid">Erase everything</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>
