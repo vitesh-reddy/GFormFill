@@ -1,6 +1,6 @@
 # Specs Index
 
-> Living documentation for **GForm Automation**. Every discussion point, requirement, open question, idea, and decision is recorded here.
+> Living documentation for **GFormFill**. Every discussion point, requirement, open question, idea, and decision is recorded here.
 
 For setup, usage, and architecture overviews, start at the root [README.md](../README.md) and [docs/](../docs/ARCHITECTURE.md).
 

@@ -1,4 +1,4 @@
-# GForm Autofill
+# GFormFill
 
 A lightweight, zero-AI, local-first Google Forms autofill tool built for filling repetitive college forms without typing the same name, roll number, email, phone, branch, year, and hostel details hundreds of times a semester.
 
@@ -112,7 +112,7 @@ All 13 synthetic tests run anywhere on a fresh clone. The 17 fixture tests that 
 ## Project structure
 
 ```text
-GForm Automation/
+GFormFill/
 ├── src/
 │   ├── core/                Pure matching, formatting, filling, UI overlay, and runner (zero extension APIs)
 │   │   ├── types.ts         Profile schema, question types, state & report types
